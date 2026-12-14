@@ -239,6 +239,47 @@
     <a href="#" aria-label="Back to top"
         class="fixed bottom-5 right-5 rounded-full bg-yellow-400 px-4 py-2 font-bold text-slate-900 shadow-lg animate-bounce motion-reduce:animate-none">↑</a>
 
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const menu = document.getElementById('menu');
+
+
+    menuBtn.addEventListener('click', () => {
+      const isHidden = menu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', !isHidden);
+    });
+
+    menu.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') {
+        menu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', false);
+      }
+    });
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const subject = encodeURIComponent('Portfolio message from ' + data.get('name'));
+      const body = encodeURIComponent(data.get('message') + '\n\nReply to: ' + data.get('email'));
+      window.location.href = `mailto:you@example.com?subject=${subject}&body=${body}`;
+    });
+
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    });
+
+    document.querySelectorAll('#about, #skills, #contact, article').forEach((el) => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 
 </html>
